@@ -1,0 +1,842 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f1ea;
+  --foreground: #111111;
+  --border: #c8c5be;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+
+/* ========================================
+   GLOBAL NAVIGATION
+======================================== */
+
+.navbar {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  padding: 30px 40px;
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 100;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  color: var(--foreground);
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  letter-spacing: 0.02em;
+
+  font-weight: 400;
+
+  font-style: italic;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 20px;
+}
+
+.nav-links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 35px;
+}
+
+.nav-link {
+  position: relative;
+
+  color: var(--foreground);
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  letter-spacing: 0.05em;
+
+  padding-bottom: 5px;
+}
+
+.say-hello-btn {
+  font-weight: 500;
+  background: #8b9b8f;
+  color: #f4f1ea;
+  padding: 10px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  display: inline-block;
+}
+
+.say-hello-btn:hover {
+  opacity: 0.85;
+}
+
+
+/* Navigation hover underline */
+
+.nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: var(--foreground);
+
+  transform: scaleX(0);
+
+  transform-origin: right;
+
+  transition: transform 0.35s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+
+  transform-origin: left;
+}
+
+
+/* ========================================
+   HOME — HERO
+======================================== */
+
+.hero {
+  min-height: 100vh;
+
+  padding: 40px;
+
+  padding-top: 120px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  overflow: hidden;
+}
+
+.hero-content {
+  padding: 100px 0;
+
+  overflow: visible;
+}
+
+.hero-greeting {
+  font-size: clamp(24px, 3vw, 45px);
+
+  margin-bottom: 30px;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+.hero-name {
+  font-size: clamp(60px, 11vw, 170px);
+
+  font-weight: 500;
+
+  line-height: 1;
+
+  letter-spacing: -0.07em;
+
+  position: relative;
+
+  z-index: 2;
+
+  overflow: visible;
+}
+
+.hero-role {
+  margin-top: 35px;
+
+  font-size: clamp(20px, 2vw, 32px);
+
+  letter-spacing: -0.02em;
+}
+
+.hero-role span {
+  margin: 0 8px;
+}
+
+.hero-bottom {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  font-size: 12px;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   HOME — INTRO
+======================================== */
+
+.intro-section {
+  min-height: 100vh;
+
+  padding: 160px 40px;
+
+  display: flex;
+
+  align-items: center;
+}
+
+.intro-text {
+  max-width: 1050px;
+}
+
+.intro-text p {
+  font-size: clamp(40px, 6vw, 90px);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.055em;
+
+  font-weight: 400;
+}
+
+
+/* ========================================
+   PROJECTS PAGE
+======================================== */
+
+.projects-page {
+  min-height: 100vh;
+}
+
+.projects-page-header {
+  min-height: 60vh;
+
+  padding: 120px 40px 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+}
+
+.projects-page-heading p {
+  font-size: 12px;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.projects-page-heading h1 {
+  margin-top: 80px;
+
+  font-size: clamp(80px, 15vw, 220px);
+
+  font-weight: 500;
+
+  line-height: 0.85;
+
+  letter-spacing: -0.07em;
+}
+
+
+/* ========================================
+   PROJECT LIST
+======================================== */
+
+.projects-section {
+  padding: 80px 40px 200px;
+}
+
+
+
+.projects-list {
+  width: 100%;
+}
+
+.project-item {
+  display: grid;
+
+  grid-template-columns: 80px 1fr 60px;
+
+  gap: 30px;
+
+  padding: 55px 0;
+
+  border-bottom: 1px solid var(--border);
+
+  cursor: pointer;
+
+  color: var(--foreground);
+
+  text-decoration: none;
+}
+
+.project-number {
+  font-size: 13px;
+
+  padding-top: 8px;
+}
+
+.project-info h2 {
+  max-width: 900px;
+
+  font-size: clamp(36px, 5vw, 75px);
+
+  line-height: 0.95;
+
+  font-weight: 400;
+
+  letter-spacing: -0.05em;
+
+  transition: transform 0.5s ease;
+}
+
+.project-meta {
+  display: flex;
+
+  gap: 25px;
+
+  margin-top: 25px;
+
+  font-size: 12px;
+
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+}
+
+.project-arrow {
+  font-size: 35px;
+
+  text-align: right;
+
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
+}
+
+.project-item:hover .project-info h2 {
+  transform: translateX(15px);
+}
+
+.project-item:hover .project-arrow {
+  transform: translate(8px, -8px);
+}
+
+
+/* ========================================
+   ABOUT PAGE
+======================================== */
+
+.about-page {
+  min-height: 100vh;
+
+  padding: 120px 40px 40px;
+}
+
+.about-content {
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-start;
+}
+
+.about-label {
+  font-size: 12px;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  margin-bottom: 40px;
+}
+
+.about-content h1 {
+  margin-top: 40px;
+
+  font-size: clamp(70px, 12vw, 180px);
+
+  font-weight: 500;
+
+  line-height: 0.9;
+
+  letter-spacing: -0.07em;
+}
+
+.about-intro {
+  max-width: 900px;
+
+  margin-top: 70px;
+
+  font-size: clamp(30px, 4vw, 60px);
+
+  line-height: 0.98;
+
+  letter-spacing: -0.045em;
+}
+
+.about-details {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 40px;
+
+  max-width: 700px;
+
+  margin-top: 100px;
+}
+.about-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  padding: 80px 0;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+.about-text h1 {
+  font-size: clamp(36px, 5.5vw, 60px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.about-text p {
+  font-family: "Courier New", "Courier", monospace;
+  font-size: clamp(13px, 1.5vw, 15px);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.about-image figcaption {
+  font-family: "Courier New", "Courier", monospace;
+  font-size: 13px;
+  color: #777;
+  margin-top: 12px;
+  text-align: center;
+}
+.about-details span {
+  font-size: 11px;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.about-details p {
+  margin-top: 12px;
+
+  font-size: 18px;
+}
+
+
+/* ========================================
+   GSAP FALLBACK
+======================================== */
+
+.hero-greeting,
+.hero-name,
+.hero-role,
+.hero-bottom {
+  opacity: 1;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  /* NAVIGATION */
+
+  .navbar {
+    padding: 20px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .nav-logo {
+    font-size: 10px;
+  }
+
+  .nav-link {
+    font-size: 10px;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    padding: 20px;
+
+    padding-top: 100px;
+  }
+
+  .hero-content {
+    padding: 60px 0;
+  }
+
+  .hero-name {
+    font-size: clamp(50px, 15vw, 100px);
+  }
+
+  .hero-role {
+    font-size: 20px;
+
+    line-height: 1.4;
+  }
+
+
+  /* INTRO */
+
+  .intro-section {
+    padding: 100px 20px;
+  }
+
+  .intro-text p {
+    font-size: clamp(36px, 10vw, 60px);
+  }
+
+
+  /* PROJECTS */
+
+  .projects-page-header {
+    min-height: 50vh;
+
+    padding: 100px 20px 20px;
+  }
+
+  .projects-page-heading h1 {
+    margin-top: 50px;
+
+    font-size: clamp(70px, 20vw, 120px);
+  }
+
+  .projects-section {
+    padding: 60px 20px 120px;
+  }
+
+  .project-item {
+    grid-template-columns: 35px 1fr 30px;
+
+    gap: 15px;
+
+    padding: 40px 0;
+  }
+
+  .project-info h2 {
+    font-size: clamp(30px, 9vw, 55px);
+  }
+
+  .project-meta {
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+  .project-arrow {
+    font-size: 25px;
+  }
+
+
+  /* ABOUT */
+
+  .about-page {
+    padding: 100px 20px 20px;
+  }
+
+  .about-content {
+    min-height: calc(100vh - 120px);
+  }
+
+  .about-content h1 {
+    font-size: clamp(55px, 17vw, 100px);
+  }
+
+  .about-intro {
+    margin-top: 50px;
+
+    font-size: clamp(28px, 8vw, 50px);
+  }
+
+  .about-details {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    margin-top: 70px;
+  }
+
+}
+
+
+/* ========================================
+   SCROLL INDICATOR
+======================================== */
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator span {
+  display: block;
+  font-size: 20px;
+  margin-top: 10px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+  background: var(--background);
+  padding: 60px 40px;
+  border-top: 1px solid var(--border);
+  margin-top: 100px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.footer-text {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.footer-links {
+  display: flex;
+  gap: 30px;
+  justify-content: flex-end;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition: opacity 0.3s ease;
+}
+
+.footer-link:hover {
+  opacity: 0.7;
+}
+
+.footer-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+  }
+}
+
+
+/* ========================================
+   NOW PAGE
+======================================== */
+
+.now-page {
+  min-height: 100vh;
+  padding: 120px 40px 40px;
+}
+
+.now-content {
+  display: flex;
+  flex-direction: column;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.now-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.now-heading {
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  margin-bottom: 30px;
+}
+
+.now-subtitle {
+  font-family: "Courier New", "Courier", monospace;
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.7;
+  color: #777;
+  margin-bottom: 80px;
+}
+
+.now-sections {
+  display: grid;
+  gap: 60px;
+}
+
+.now-section {
+  border-left: 3px solid #111111;
+  padding-left: 30px;
+}
+
+.now-section-title {
+  font-family: "Courier New", "Courier", monospace;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.now-divider {
+  width: 100%;
+  height: 1px;
+  background: #111111;
+  margin-bottom: 20px;
+}
+
+.now-items {
+  display: grid;
+  gap: 15px;
+}
+
+.now-item {
+  font-family: "Courier New", "Courier", monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+@media (max-width: 768px) {
+  .now-page {
+    padding: 100px 20px 40px;
+  }
+
+  .now-heading {
+    font-size: clamp(36px, 10vw, 60px);
+  }
+
+  .now-sections {
+    gap: 40px;
+  }
+
+  .now-section {
+    padding-left: 20px;
+  }
+}
